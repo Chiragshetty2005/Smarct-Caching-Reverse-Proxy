@@ -1,0 +1,152 @@
+[
+  {
+    "name": "HealthCheck",
+    "path": "/api/v1/health",
+    "backend_full": "/api/v1/health",
+    "entities": [
+      {
+        "name": "health_status",
+        "path": "$",
+        "key_template": "health:status",
+        "ttl": 60,
+        "backend_fragment": null
+      }
+    ]
+  },
+  {
+    "name": "UserLogin",
+    "path": "/api/v1/auth/login",
+    "backend_full": "/api/v1/auth/login",
+    "entities": []
+  },
+  {
+    "name": "GlobalTrendingFeed",
+    "path": "/api/v1/feed/global-trending",
+    "backend_full": "/api/v1/feed/global-trending",
+    "entities": [
+      {
+        "name": "trending_topics",
+        "path": "$",
+        "key_template": "feed:global-trending",
+        "ttl": 300,
+        "backend_fragment": null
+      }
+    ]
+  },
+  {
+    "name": "UserDashboardSummary",
+    "path": "/api/v1/user/:id/dashboard-summary",
+    "backend_full": "/api/v1/user/:id/dashboard-summary",
+    "entities": [
+      {
+        "name": "dashboard_summary",
+        "path": "$",
+        "key_template": "dashboard:summary:{{id}}",
+        "ttl": 600,
+        "backend_fragment": null
+      }
+    ]
+  },
+  {
+    "name": "ContentFullDetail",
+    "path": "/api/v1/content/:id/full-detail",
+    "backend_full": "/api/v1/content/:id/full-detail",
+    "entities": [
+      {
+        "name": "content_detail",
+        "path": "$",
+        "key_template": "content:detail:{{id}}",
+        "ttl": 3600,
+        "backend_fragment": null
+      }
+    ]
+  },
+  {
+    "name": "AdvancedSearch",
+    "path": "/api/v1/search/advanced",
+    "backend_full": "/api/v1/search/advanced",
+    "entities": [
+      {
+        "name": "search_results",
+        "path": "$",
+        "key_template": "search:{{q}}:{{author}}:{{tags}}:{{page}}:{{limit}}",
+        "ttl": 300,
+        "backend_fragment": null
+      }
+    ]
+  },
+  {
+    "name": "AddComment",
+    "path": "/api/v1/content/:id/comment",
+    "backend_full": "/api/v1/content/:id/comment",
+    "entities": []
+  },
+  {
+    "name": "UpdateContent",
+    "path": "/api/v1/content/:id",
+    "backend_full": "/api/v1/content/:id",
+    "entities": []
+  },
+  {
+    "name": "AnalyticsContentPerformance",
+    "path": "/api/v1/analytics/content-performance",
+    "backend_full": "/api/v1/analytics/content-performance",
+    "entities": [
+      {
+        "name": "analytics_performance",
+        "path": "$",
+        "key_template": "analytics:performance:{{start_date}}:{{end_date}}:{{tag}}",
+        "ttl": 7200,
+        "backend_fragment": null
+      }
+    ]
+  },
+  {
+    "name": "AnalyticsUserEngagementTrends",
+    "path": "/api/v1/analytics/user-engagement-trends",
+    "backend_full": "/api/v1/analytics/user-engagement-trends",
+    "entities": [
+      {
+        "name": "analytics_engagement",
+        "path": "$",
+        "key_template": "analytics:engagement:{{period}}:{{metric}}:{{user_id}}",
+        "ttl": 3600,
+        "backend_fragment": null
+      }
+    ]
+  },
+  {
+    "name": "AnalyticsGenerateReport",
+    "path": "/api/v1/analytics/generate-report",
+    "backend_full": "/api/v1/analytics/generate-report",
+    "entities": []
+  },
+  {
+    "name": "AnalyticsReportStatus",
+    "path": "/api/v1/analytics/report/:job_id/status",
+    "backend_full": "/api/v1/analytics/report/:job_id/status",
+    "entities": [
+      {
+        "name": "report_status",
+        "path": "$",
+        "key_template": "analytics:report:status:{{job_id}}",
+        "ttl": 10,
+        "backend_fragment": null
+      }
+    ]
+  },
+  {
+    "name": "AnalyticsReportDownload",
+    "path": "/api/v1/analytics/report/:job_id/download",
+    "backend_full": "/api/v1/analytics/report/:job_id/download",
+    "entities": [
+      {
+        "name": "report_file",
+        "path": "$",
+        "key_template": "analytics:report:file:{{job_id}}",
+        "ttl": 86400,
+        "backend_fragment": null
+      }
+    ]
+  }
+]
